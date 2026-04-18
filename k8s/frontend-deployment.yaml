@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: temperaturas-frontend
+  labels:
+    app: temperaturas
+    tier: frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: temperaturas
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        app: temperaturas
+        tier: frontend
+    spec:
+      containers:
+      - name: contenedor-temperaturas
+        image: a28731nerea/temperaturas-frontend:v1
+        ports:
+          - name: http-server
+            containerPort: 3000
+        env:
+          - name: TEMP_SERVER
+            value: "temperaturas-backend:5000"
