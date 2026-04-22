@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: contenedor-temperaturas
-        image: a28731nerea/temperaturas-frontend:v2
+        image: a28731nerea/temperaturas-frontend:v1
         ports:
           - name: http-server
             containerPort: 3001
